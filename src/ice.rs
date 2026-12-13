@@ -1539,7 +1539,7 @@ pub struct IceAspxRows<'a> {
 /// Write an ASPX_SCPL-mode `immersive_channel_element()` body:
 /// grouping-3 core, `b_use_sap_add_ch = 0`, the §6.2.4.1 ASPX_SCPL
 /// payload roster (minimal floored-noise single-envelope FIXFIX
-/// payloads — see [`MinimalAspxRows`]), and the identity
+/// payloads — see `MinimalAspxRows`), and the identity
 /// (`sap_mode = 0`) S-CPL section. `aspx_config()` is emitted on
 /// I-frames only (P-frames reuse the sticky config).
 #[allow(clippy::too_many_arguments)]

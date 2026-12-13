@@ -29,8 +29,8 @@
 //!
 //! All tables are sourced from [`crate::ssf_tables`]:
 //! [`ENVELOPE_CDF_LUT`], [`PREDICTOR_GAIN_CDF_LUT`], [`CDF_TABLE`],
-//! [`STEP_SIZES_Q4_15`], [`AC_COEFF_MAX_INDEX`], [`DITHER_TABLE`],
-//! [`RANDOM_NOISE_TABLE`].
+//! [`STEP_SIZES_Q4_15`], [`AC_COEFF_MAX_INDEX`], `DITHER_TABLE`,
+//! `RANDOM_NOISE_TABLE`.
 //!
 //! The arithmetic decoder is initialized once per SSF granule when
 //! parsing reaches `ssf_ac_data()`. After all envelope, predictor-gain

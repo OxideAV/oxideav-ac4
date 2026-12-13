@@ -51,7 +51,7 @@
 //!   [`ajoc_reconstruct`] is the complete Table 49 driver: it accumulates
 //!   the §5.7.3.6.2 decorrelation-input pre-matrix
 //!   `D[de][ch] = Σ_o |mtx_wet_dq[o][de]| · mtx_dry_dq[o][ch]`
-//!   ([`pre_matrix_param`]), then walks the `(ts, sb)` grid interpolating
+//!   (`pre_matrix_param`), then walks the `(ts, sb)` grid interpolating
 //!   the dry / wet / pre tracks (per-track [`AjocInterpolator`] carried
 //!   across frames in [`AjocReconState`]), forms the decorrelator inputs
 //!   `u = pre · x`, decorrelates them with the §5.7.3.5 cyclic-0,2,1

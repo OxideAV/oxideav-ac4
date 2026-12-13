@@ -67,8 +67,8 @@ fn kaiser_bessel_kernel(n_kernel: u32, alpha: f32) -> Vec<f64> {
 
 /// Generate the KBD window of length `2N` from the kernel per §5.5.3:
 ///
-///   KBD_LEFT[n]  = sqrt( (Σ_{p=0..n} W[p]) / (Σ_{p=0..N} W[p]) )  for 0 ≤ n < N
-///   KBD_RIGHT[n] = sqrt( (Σ_{p=0..2N-n-1} W[p]) / (Σ_{p=0..N} W[p]) )  for N ≤ n < 2N
+///   `KBD_LEFT[n]`  = sqrt( (Σ_{p=0..n} `W[p]`) / (Σ_{p=0..N} `W[p]`) )  for 0 ≤ n < N
+///   `KBD_RIGHT[n]` = sqrt( (Σ_{p=0..2N-n-1} `W[p]`) / (Σ_{p=0..N} `W[p]`) )  for N ≤ n < 2N
 ///
 /// The total window has length 2N.
 pub fn kbd_window(n: u32) -> Vec<f32> {
@@ -228,7 +228,7 @@ pub fn mdct_forward(x: &[f32]) -> Vec<f32> {
 
 /// Naive IMDCT: transforms `N` spectral coefficients to `2N` time-domain
 /// samples via the direct DFT formulation of Pseudocodes 60-62. No
-/// window is applied here; [`imdct_apply_window_and_olap`] does that.
+/// window is applied here; `imdct_apply_window_and_olap` does that.
 ///
 /// The output has length `2N` and uses the AC-4 sign convention (§5.5.2,
 /// Step 5 pseudocode).

@@ -466,7 +466,7 @@ impl Layout {
 
 /// Construct a framework encoder from stream parameters. Validates the
 /// sample rate (48 kHz, or 44,1 kHz with `frame_rate_index = 13`), the
-/// channel count (see [`Layout`]) and the option bag.
+/// channel count (see `Layout`) and the option bag.
 pub fn make_encoder(params: &CodecParameters) -> Result<Box<dyn Encoder>> {
     Ok(Box::new(Ac4Encoder::new(params)?))
 }

@@ -310,9 +310,9 @@
 //! * **A-CPL decoder wiring** — [`asf::walk_ac4_substream`] now consumes
 //!   the full `aspx_data_1ch()` (Table 51) + `acpl_data_1ch()` (Table
 //!   61) tail of the `ASPX_ACPL_2` stereo path: the mono MDCT body
-//!   parser ([`asf::parse_aspx_acpl2_mdct_body`] internal) walks the
+//!   parser (`asf::parse_aspx_acpl2_mdct_body` internal) walks the
 //!   `spec_frontend; sf_info; sf_data` shape, then the shared
-//!   [`asf::parse_aspx_data_1ch_body`] helper reads the leading
+//!   `asf::parse_aspx_data_1ch_body` helper reads the leading
 //!   xover-offset + framing + delta-dir + hfgen + ec_data, and finally
 //!   [`acpl::parse_acpl_data_1ch`] is invoked with `num_bands` =
 //!   `acpl_num_param_bands` and `start_band` =

@@ -2849,7 +2849,7 @@ pub fn build_5_x_acpl3_body_from_pcm_spectra_real_alpha_beta_full_gamma_beta3_re
 /// in the FIXFIX `aspx_framing()` so the decoder derives `num_env`
 /// SIGNAL envelopes and `num_noise = 2` NOISE envelopes, then walks the
 /// per-envelope SIGNAL / NOISE ec_data. The body parses end-to-end
-/// through [`crate::asf::parse_aspx_data_2ch_body`] and synthesises
+/// through `crate::asf::parse_aspx_data_2ch_body` and synthesises
 /// 5-channel PCM. Per Table 52, with `num_env > 1` the FIXFIX
 /// `num_env == 1` → Fine quant clamp does **not** apply, so `cfg`'s
 /// `quant_mode_env` carries through unchanged.
@@ -3525,7 +3525,7 @@ pub struct AspxRealEnvelopeChannel<'a> {
 
 /// Emit an `aspx_data_2ch()` body per ETSI TS 103 190-1 §4.2.12.4
 /// Table 52 with caller-provided real envelope quant indices, mirroring
-/// the [`write_aspx_data_2ch_minimal`] framing skeleton:
+/// the `write_aspx_data_2ch_minimal` framing skeleton:
 ///
 /// * `aspx_xover_subband_offset = 0` (3 b).
 /// * `aspx_framing(0)`: FIXFIX prefix `0` (1 b), `tmp_num_env = 0` →
@@ -3549,7 +3549,7 @@ pub struct AspxRealEnvelopeChannel<'a> {
 /// codebook range) and whose trailing entries equal the caller's DF
 /// inputs (clamped to the codebook's symmetric ±cb_off range).
 ///
-/// The existing [`write_aspx_data_2ch_minimal`] writer is preserved
+/// The existing `write_aspx_data_2ch_minimal` writer is preserved
 /// unchanged; this real-envelope variant is a strict superset.
 pub fn write_aspx_data_2ch_real_envelope(
     bw: &mut BitWriter,
@@ -3953,7 +3953,7 @@ pub fn write_aspx_data_2ch_directional_envelope_tna_ah_framed(
 
 /// Emit an `aspx_data_1ch()` body per ETSI TS 103 190-1 §4.2.12.3
 /// Table 51 with caller-provided real envelope quant indices, mirroring
-/// the [`write_aspx_data_1ch_minimal`] framing skeleton:
+/// the `write_aspx_data_1ch_minimal` framing skeleton:
 ///
 /// * `aspx_xover_subband_offset = 0` (3 b).
 /// * `aspx_framing(0)`: FIXFIX prefix `0` (1 b), `tmp_num_env = 0` →
@@ -4293,13 +4293,13 @@ fn zero_freq_env() -> AspxEncodedEnvelope {
 /// * Four `aspx_ec_data()` calls (ch0 / ch1 SIGNAL, ch0 / ch1 NOISE) —
 ///   each walks `num_env` (SIGNAL) / `num_noise` (NOISE) envelopes,
 ///   honouring per-envelope FREQ / TIME directions via
-///   [`write_aspx_sig_envelope_directional`] /
-///   [`write_aspx_noise_envelope_directional`].
+///   `write_aspx_sig_envelope_directional` /
+///   `write_aspx_noise_envelope_directional`.
 ///
 /// Per Table 52 the SIGNAL quant step is `cfg.quant_mode_env` for
 /// `num_env > 1` (the FIXFIX + `num_env == 1` → Fine clamp does not
 /// apply); NOISE is always Fine. The body round-trips through
-/// [`crate::asf::parse_aspx_data_2ch_body`] → `delta_decode_sig` /
+/// `crate::asf::parse_aspx_data_2ch_body` → `delta_decode_sig` /
 /// `delta_decode_noise` to recover the caller's per-`[sbg][atsg]`
 /// `qscf` matrices.
 ///
@@ -4451,7 +4451,7 @@ pub fn write_aspx_data_2ch_multi_envelope_tna_ah_framed(
 /// [`write_aspx_data_1ch_real_envelope`]. Same framing rules as
 /// [`write_aspx_data_2ch_multi_envelope`] minus the `aspx_balance` bit
 /// and the second channel; the lone channel uses the LEVEL stereo mode
-/// throughout. Round-trips through [`crate::asf::parse_aspx_data_1ch_body`].
+/// throughout. Round-trips through `crate::asf::parse_aspx_data_1ch_body`.
 pub fn write_aspx_data_1ch_multi_envelope(
     bw: &mut BitWriter,
     cfg: &aspx::AspxConfig,
@@ -6035,7 +6035,7 @@ pub fn build_aspx_multi_envelope_2ch_from_qmf(
 /// (a transient is present), falling back to `1` when no candidate clears
 /// the threshold (stationary frame). `max_num_env` is clamped to the
 /// config's representable maximum `1 << (1 << num_env_bits_fixfix - 1)`
-/// region by the caller via [`AspxConfig::fixfix_tmp_num_env_bits`]; this
+/// region by the caller via `AspxConfig::fixfix_tmp_num_env_bits`; this
 /// driver additionally bounds it to powers of two ≥ 1.
 ///
 /// A frame with fewer than 2 ATSs, or all-zero energy, returns `1`.
@@ -6356,7 +6356,7 @@ pub fn build_5_x_acpl2_body_from_pcm_spectra_real_alpha_beta(
 /// carry caller-provided envelope quant-index vectors (via
 /// [`write_aspx_data_2ch_real_envelope`] / [`write_aspx_data_1ch_real_envelope`])
 /// instead of the round-95 minimum-bit-cost
-/// [`write_aspx_data_2ch_minimal`] / [`write_aspx_data_1ch_minimal`]
+/// `write_aspx_data_2ch_minimal` / `write_aspx_data_1ch_minimal`
 /// scaffolds. The L / R / C SIGNAL + NOISE rows come from
 /// [`build_aspx_real_envelope_channel_from_qmf`] run over the input PCM.
 ///
@@ -6366,8 +6366,8 @@ pub fn build_5_x_acpl2_body_from_pcm_spectra_real_alpha_beta(
 /// (companding, split-MDCT stereo carriers, the centre `mono_data`, the
 /// two real-α/β `acpl_data_1ch()` parameter sets) stays byte-for-byte
 /// identical to the round-144 builder, so the round-trip continues to
-/// parse through [`crate::asf::parse_aspx_data_2ch_body`] +
-/// [`crate::asf::parse_aspx_data_1ch_body`] and synthesise 5-channel PCM.
+/// parse through `crate::asf::parse_aspx_data_2ch_body` +
+/// `crate::asf::parse_aspx_data_1ch_body` and synthesise 5-channel PCM.
 ///
 /// Refs ETSI TS 103 190-1 §4.2.6.6 Table 25 (`case ASPX_ACPL_2:`),
 /// §4.2.12.3 Table 51 (`aspx_data_1ch()`), §4.2.12.4 Table 52
@@ -7301,7 +7301,7 @@ pub fn build_5_x_acpl1_body_from_pcm_spectra(
 
 /// SAP-aware variant of [`build_5_x_acpl1_body_from_pcm_spectra`] —
 /// emits the same Table-25 `case ASPX_ACPL_1:` body but drives the
-/// joint-MDCT residual layer through [`write_acpl_1_residual_layer_sap`]
+/// joint-MDCT residual layer through `write_acpl_1_residual_layer_sap`
 /// with the caller's `chparam_info()` pair so the resulting body
 /// expresses the desired `(L, R, Ls, Rs)` preliminary set after the
 /// decoder's Table-181 forward mixing fires (round 257).
@@ -7439,7 +7439,7 @@ pub fn build_5_x_acpl1_body_from_pcm_spectra_sap(
 ///    benefit.
 ///
 /// `max_sfb_master` must be the post-clamp residual band budget (the
-/// caller mirrors [`write_acpl_1_residual_layer_sap`]'s clamp) so the
+/// caller mirrors `write_acpl_1_residual_layer_sap`'s clamp) so the
 /// produced rows match the bound the writer hands
 /// [`crate::encoder_asf::write_chparam_info`]. Returns two identity
 /// (`SapMode::None`) rows when `transform_length` has no SFB table.
@@ -7919,7 +7919,7 @@ pub fn extract_beta_q_per_band(
 }
 
 /// The eleven `acpl_data_2ch()` parameter rows of a 5_X ASPX_ACPL_3
-/// frame (Table 62 order as [`write_acpl_data_2ch_directional`] takes
+/// frame (Table 62 order as `write_acpl_data_2ch_directional` takes
 /// them: α1, α2, β1, β2, β3, γ1..γ6).
 pub struct Acpl3Rows {
     pub alpha1_q: Vec<i32>,
@@ -8614,7 +8614,7 @@ fn quantise_beta3(beta3: f32, qm: crate::acpl::AcplQuantMode) -> i32 {
 /// ```
 ///
 /// where the inner products are summed over the MDCT bins that
-/// [`mdct_bin_to_param_band`] maps to parameter band `pb`. Bands where
+/// `mdct_bin_to_param_band` maps to parameter band `pb`. Bands where
 /// the 2×2 system is singular (zero L or R energy, or perfectly
 /// collinear L = ±R within numerical tolerance) return `(0, 0)`.
 ///
@@ -8968,7 +8968,7 @@ pub fn extract_gamma_3_4_q_per_band_surround_least_squares(
 /// Energy matching `0.5 · β₃² · E[v₃²] = E_res` gives the encoder
 /// decision `β₃ = √(2 · E_res / E[v₃²])` — a non-negative magnitude
 /// (decorrelated noise carries no usable sign), scaled by
-/// `beta3_scale` and quantised through [`quantise_beta3`] (Table-207
+/// `beta3_scale` and quantised through `quantise_beta3` (Table-207
 /// linear, symmetric `±cb_off` clamp). Bands with no decorrelator
 /// drive (`E[v₃²] ≈ 0`, e.g. all-zero γ) or no residual return 0.
 ///
@@ -10163,8 +10163,8 @@ pub fn build_7_x_acpl2_body_from_pcm_spectra_real_alpha_beta(
 /// caller-provided **real** SIGNAL / NOISE envelope quant-index vectors
 /// via [`write_aspx_data_2ch_real_envelope`] /
 /// [`write_aspx_data_1ch_real_envelope`] instead of the round-107
-/// minimum-bit-cost [`write_aspx_data_2ch_minimal`] /
-/// [`write_aspx_data_1ch_minimal`] scaffolds.
+/// minimum-bit-cost `write_aspx_data_2ch_minimal` /
+/// `write_aspx_data_1ch_minimal` scaffolds.
 ///
 /// This is the 7_X (immersive) counterpart of the round-331 5_X
 /// [`build_5_x_acpl2_body_from_pcm_spectra_real_alpha_beta_real_aspx`].
@@ -10183,8 +10183,8 @@ pub fn build_7_x_acpl2_body_from_pcm_spectra_real_alpha_beta(
 /// two real-α/β `acpl_data_1ch()` parameter sets) stays byte-for-byte
 /// identical to [`build_7_x_acpl2_body_from_pcm_spectra_real_alpha_beta`],
 /// so the round-trip continues to parse through
-/// [`crate::asf::parse_aspx_data_2ch_body`] +
-/// [`crate::asf::parse_aspx_data_1ch_body`] and synthesise the 7-channel
+/// `crate::asf::parse_aspx_data_2ch_body` +
+/// `crate::asf::parse_aspx_data_1ch_body` and synthesise the 7-channel
 /// PCM.
 ///
 /// Refs ETSI TS 103 190-1 §4.2.6.14 Table 33 (`case ASPX_ACPL_2:`),
@@ -10973,7 +10973,7 @@ pub fn build_7_x_acpl1_body_from_pcm_spectra(
 ///
 /// This is the round-132 followup: the 7_X immersive ASPX_ACPL_1 path
 /// previously emitted both `acpl_data_1ch()` sets at the round-118
-/// zero-delta scaffold ([`write_acpl_data_1ch_minimal`]); here each set
+/// zero-delta scaffold (`write_acpl_data_1ch_minimal`); here each set
 /// instead carries the analytic α (from the L/Ls and R/Rs MDCT-energy
 /// correlation, §5.7.7.5 Pseudocode 116) and the analytic β magnitude
 /// that closes the surround/carrier energy balance after α removes the

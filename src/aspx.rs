@@ -764,7 +764,7 @@ impl CompandingMode {
 ///     (i.e. `tables.sbx`).
 ///   * `sb0 == acpl_qmf_band` for the `ASPX_ACPL_1` mode (taken from
 ///     `acpl_config_1ch_partial.qmf_band`); the wrapper at
-///     [`Ac4Decoder::aspx_extend_with_trailer`] hands the right value.
+///     `Ac4Decoder::aspx_extend_with_trailer` hands the right value.
 ///
 /// Operates on the full set of QMF time slots (`[0, num_slots)`) —
 /// the full §5.7.6.3.3.1 A-SPX interval.

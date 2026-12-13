@@ -109,7 +109,7 @@ pub fn quantise_coeff(coeff: f32, sf: i32) -> i32 {
 /// band per frame, well within budget. Returns the chosen scalefactor and
 /// the resulting quantised vector for the band.
 ///
-/// `coeffs` is the per-bin slice covering the band (sfb_offset[sfb] ..
+/// `coeffs` is the per-bin slice covering the band (`sfb_offset[sfb]` ..
 /// sfb_offset[sfb+1]). `q_max` is the codebook's magnitude bound (HCB5 →
 /// 4, HCB1/2 → 1, etc).
 pub fn pick_scalefactor_for_band(coeffs: &[f32], q_max: u32) -> (i32, Vec<i32>) {
@@ -2119,7 +2119,7 @@ fn write_five_channel_info(bw: &mut BitWriter, wire: &FiveChannelWire, max_sfb: 
 ///
 /// Each emitted `sf_data(ASF)` body lands on
 /// `tools.five_channel_data.scaled_spec_per_channel[i]` via
-/// [`crate::mch::decode_mch_sf_data_channels`]; the decoder's
+/// `crate::mch::decode_mch_sf_data_channels`; the decoder's
 /// `dispatch_5x_cfg3_simple_aspx` then IMDCTs each spectrum into one of the
 /// five output slots (L=0, R=1, C=2, Ls=3, Rs=4) per Table 180 row
 /// `coding_config == 3`.

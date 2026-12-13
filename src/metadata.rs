@@ -327,7 +327,7 @@ pub fn parse_basic_metadata(br: &mut BitReader<'_>, channel_mode: u32) -> Result
 }
 
 /// Write `further_loudness_info()` per §4.2.14.3 Table 68, the inverse of
-/// [`parse_further_loudness_info`].
+/// `parse_further_loudness_info`.
 ///
 /// The decoder discards the optional opaque `b_extension` payload, so
 /// this writer always emits `b_extension = 0` (extension absent) — a

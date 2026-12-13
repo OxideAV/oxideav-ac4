@@ -1048,7 +1048,7 @@ impl Ac4ImsEncoder {
     /// long (1920 samples for the default 48 kHz / 24 fps configuration).
     /// The encoder forces stereo channel mode (`channel_mode_value =
     /// 0b10`) for this call. The decoder's
-    /// [`crate::asf::parse_stereo_data_body_stateful`] split-MDCT path
+    /// `crate::asf::parse_stereo_data_body_stateful` split-MDCT path
     /// consumes the frame and reconstructs both channels through the
     /// shared ASF Huffman pipeline.
     ///
@@ -7932,7 +7932,7 @@ impl Ac4ImsEncoder {
     ///
     /// `frames` is `[L, R, C, Ls, Rs, Lb, Rb, Tfl, Tfr, Tbl, Tbr]`
     /// (the decoder's output slot order). The encoder derives the
-    /// eleven SMP tracks with [`Self::ice_scpl_tracks_from_named`],
+    /// eleven SMP tracks with `Self::ice_scpl_tracks_from_named`,
     /// forward-MDCTs them on persistent per-track TDAC states, and
     /// emits a grouping-3 ASPX_SCPL body whose six A-SPX payloads
     /// carry **real** SIGNAL / NOISE envelopes + `aspx_tna_mode` +
@@ -8167,7 +8167,7 @@ impl Ac4ImsEncoder {
     /// `frames` is `[L, R, C, Lscr, Rscr, Ls, Rs, Lb, Rb, Tfl, Tfr,
     /// Tbl, Tbr]` (the decoder's output slot order). The encoder
     /// derives the thirteen SMP tracks with
-    /// [`Self::ice_scpl_tracks_from_named_5fronts`], forward-MDCTs
+    /// `Self::ice_scpl_tracks_from_named_5fronts`, forward-MDCTs
     /// them on persistent per-track TDAC states, and emits a
     /// grouping-3 ASPX_SCPL body whose seven A-SPX payloads carry
     /// **real** SIGNAL / NOISE envelopes + `aspx_tna_mode` +

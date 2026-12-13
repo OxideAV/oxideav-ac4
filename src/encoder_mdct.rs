@@ -12,8 +12,8 @@
 //! The forward formula matched against the decoder's IMDCT is the
 //! standard MDCT pair:
 //!
-//!   X[k] = sum_{n=0..2N-1} x[n] * cos(pi/N * (n + 0.5 + N/2) * (k + 0.5))
-//!   y[n] = (2/N) * sum_{k=0..N-1} X[k] * cos(pi/N * (n + 0.5 + N/2) * (k + 0.5))
+//!   `X[k]` = sum_{n=0..2N-1} `x[n]` * cos(pi/N * (n + 0.5 + N/2) * (k + 0.5))
+//!   `y[n]` = (2/N) * sum_{k=0..N-1} `X[k]` * cos(pi/N * (n + 0.5 + N/2) * (k + 0.5))
 //!
 //! An end-to-end Princen-Bradley round-trip test (forward MDCT → IMDCT →
 //! KBD overlap-add over 3 consecutive frames of a constant signal) lives
