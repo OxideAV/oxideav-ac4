@@ -9,7 +9,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 
 [dependencies.oxideav-ac4]
 path = ".."

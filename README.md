@@ -761,7 +761,7 @@ the fixes follow the specification text, checked by round trips.
 
 ```toml
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 oxideav-ac4 = "0.0"
 ```
 
