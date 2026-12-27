@@ -84,8 +84,11 @@ pub fn variable_bits(br: &mut BitReader<'_>, n_bits: u32) -> Result<u32> {
         if !more {
             return Ok(value);
         }
-        value = value
+        // A shift that drops set bits is an overflow too (`checked_shl`
+        // only refuses a shift count of 32 or more).
+        value = 1u32
             .checked_shl(n_bits)
+            .and_then(|m| value.checked_mul(m))
             .ok_or_else(|| Error::invalid("ac4: variable_bits shift overflow"))?;
         value = value
             .checked_add(1u32 << n_bits)
@@ -285,7 +288,10 @@ pub fn decode_channel_mode_v0(br: &mut BitReader<'_>) -> Result<ChannelModeDesc>
         0b111 => {
             // ≥ 1111111 — Reserved, extended by variable_bits(2).
             let ext = variable_bits(br, 2)?;
-            (12 + ext, 0)
+            let ch_mode = ext
+                .checked_add(12)
+                .ok_or_else(|| Error::invalid("ac4: channel_mode extension overflow"))?;
+            (ch_mode, 0)
         }
         _ => unreachable!("3-bit tail is 0..=7"),
     };
@@ -336,7 +342,10 @@ pub fn decode_channel_mode_v2(br: &mut BitReader<'_>) -> Result<ChannelModeDesc>
                 0b10 => (15, 24, 9), // 22.2
                 _ => {
                     let ext = variable_bits(br, 2)?;
-                    (16 + ext, 0, 9)
+                    let ch_mode = ext
+                        .checked_add(16)
+                        .ok_or_else(|| Error::invalid("ac4: channel_mode extension overflow"))?;
+                    (ch_mode, 0, 9)
                 }
             }
         }
@@ -2137,6 +2146,29 @@ mod tests {
         let mut br = BitReader::new(&bytes);
         let d = decode_channel_mode_v2(&mut br).unwrap();
         assert_eq!((d.ch_mode, d.channels), (18, 0));
+    }
+
+    /// A reserved channel-mode escape whose `variable_bits(2)` extension
+    /// runs to the top of the 32-bit range is refused, not a panic.
+    #[test]
+    fn channel_mode_reserved_escape_overflow_is_an_error() {
+        for (prefix, len) in [(0b1111111u32, 7u32), (0b111111111, 9)] {
+            let mut bw = oxideav_core::bits::BitWriter::new();
+            bw.write_u32(prefix, len);
+            // Chunks of `11` with the continuation bit set, without end.
+            for _ in 0..40 {
+                bw.write_u32(0b11, 2);
+                bw.write_bit(true);
+            }
+            let bytes = bw.into_bytes();
+            let mut br = BitReader::new(&bytes);
+            let r = if len == 7 {
+                decode_channel_mode_v0(&mut br)
+            } else {
+                decode_channel_mode_v2(&mut br)
+            };
+            assert!(r.is_err(), "prefix of {len} bits");
+        }
     }
 
     /// The immersive modes' `(b_lfe, b_5fronts)` routing arguments per

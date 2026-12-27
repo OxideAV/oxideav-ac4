@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A reserved `channel_mode` escape whose `variable_bits(2)` extension
+  reached the top of the 32-bit range panicked on an addition (found by
+  the `parse_toc` fuzz target); it is now an invalid-data error, as is a
+  `variable_bits()` value whose shift drops set bits.
+
 ## [0.0.10](https://github.com/OxideAV/oxideav-ac4/compare/v0.0.9...v0.0.10) - 2026-12-13
 
 ### Other
