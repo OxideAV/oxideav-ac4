@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.11](https://github.com/OxideAV/oxideav-ac4/compare/v0.0.10...v0.0.11) - 2026-12-27
+
+### Other
+
+- a reserved channel_mode escape at the top of the 32-bit range is an error, not a panic
+- Require oxideav-core 0.3
+
 ### Fixed
 
 - A reserved `channel_mode` escape whose `variable_bits(2)` extension
